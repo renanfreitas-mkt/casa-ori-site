@@ -584,7 +584,7 @@ export const HOME = {
         nome: "Integra",
         pergunta: "E como sustentar essa mudança no dia a dia?",
         texto:
-          "A partir do que foi reorganizado, acompanhamos e adaptamos essas mudanças à sua rotina e ao seu ritmo, até que se sustentem na prática.",
+          "A partir do que foi reorganizado, acompanhamos e adaptamos essas mudanças ao seu ritmo, até que se integrem à sua rotina e se sustentem na prática.",
       },
     ],
   },
@@ -658,14 +658,14 @@ export const PAGINAS = {
     servicos: [
       {
         titulo: "Terapia Sistêmica",
-        formato: "Acompanhamento contínuo · Presencial ou online · Sessões semanais ou quinzenais · 1 hora",
+        formato: "Acompanhamento contínuo · Presencial ou online · Sessões semanais ou quinzenais · 1 hora · Atendimento particular",
         ancora: "Para organizar o que parece uma confusão só.",
         texto:
           "Em um processo contínuo, você traz tudo o que está pesando, como uma relação que desgastou, uma decisão que não consegue tomar, o excesso de autocobrança, a sensação de não dar mais conta e de não ver saída. Ao longo das sessões, identificamos as raízes de cada uma dessas situações e você passa a lidar com elas de outro jeito. As mudanças são colocadas em prática na sua rotina, entre uma sessão e outra, e ajustadas conforme as dificuldades aparecem.",
       },
       {
         titulo: "Constelação Familiar",
-        formato: "Atendimento pontual · Presencial ou online · Até 2h · Tema específico",
+        formato: "Atendimento pontual · Presencial ou online · Até 2h · Tema específico · Atendimento particular",
         ancora: "Para o que afeta a sua vida sem você saber.",
         texto:
           "Em uma sessão pontual, você traz uma situação específica que até hoje não conseguiu mudar, como um sintoma no corpo que sempre volta, um trabalho que te faz duvidar da sua capacidade, relacionamentos que terminam sempre do mesmo jeito ou conflitos com a família que nunca se resolvem. Essa dificuldade de mudar pode ser explicada pela história da sua família, e é essa explicação que identificamos durante a sessão. A partir dela você sai com clareza do que fazer para seguir de outro jeito. Se houver outro tema, ele pode ser trabalhado em uma nova sessão.",
@@ -737,3 +737,165 @@ export const PAGINAS = {
   },
   rodape: "Terapia sistêmica, constelação familiar e treinamento de comunicação e liderança para equipes. Asa Sul, Brasília (DF) — presencial e online para todo o Brasil.",
 };
+/* =====================================================================
+ * PERGUNTAS FREQUENTES (Para você / Para empresas) — textos da Carol (dez/2026).
+ * ctas: "quiz" abre as perguntas iniciais; "whatsapp" leva ao WhatsApp.
+ * ===================================================================== */
+export type CtaFaq = { rotulo: string; acao: "quiz" | "whatsapp" };
+export type PerguntaFaq = { pergunta: string; resposta: string; ctas?: CtaFaq[] };
+
+export const FAQ_PF: PerguntaFaq[] = [
+  {
+    pergunta: "Como começar?",
+    resposta:
+      "Responda a algumas perguntas iniciais ou marque uma primeira sessão para entender em que momento está. A partir daí, indicamos o atendimento mais adequado.",
+    ctas: [
+      { rotulo: "Responder às perguntas", acao: "quiz" },
+      { rotulo: "Marcar minha primeira sessão", acao: "whatsapp" },
+    ],
+  },
+  {
+    pergunta: "O que são as perguntas iniciais?",
+    resposta:
+      "São algumas perguntas para você perceber qual é o seu momento agora. Não é uma prova nem um diagnóstico, então pode responder sem pressão. Ao terminar, se tiver dúvidas ou quiser marcar a primeira sessão, é só chamar a gente pelo whatsapp.",
+    ctas: [{ rotulo: "Responder às perguntas", acao: "quiz" }],
+  },
+  {
+    pergunta: "Quanto custa?",
+    resposta: "Cada sessão de Terapia Sistêmica custa R$ 300,00, e cada sessão de Constelação Familiar, R$ 675,00.",
+  },
+  {
+    pergunta: "É presencial ou online?",
+    resposta: "A Terapia Sistêmica e a Constelação Familiar podem ser presenciais e online. Já a Vivência Guiada é só presencial.",
+  },
+  { pergunta: "Aceitam convênio ou plano de saúde?", resposta: "Não aceitamos." },
+  { pergunta: "Emitem nota fiscal?", resposta: "Sim, emitimos." },
+  {
+    pergunta: "Os atendimentos substituem acompanhamento médico?",
+    resposta: "Não. Quando houver necessidade, o acompanhamento médico continua sendo importante.",
+  },
+];
+
+export const FAQ_PJ: PerguntaFaq[] = [
+  {
+    pergunta: "Como começar?",
+    resposta:
+      "Responda a algumas perguntas ou agende uma conversa inicial para entender como a empresa está funcionando hoje. A partir daí, indicamos o serviço mais adequado para o que precisa ser resolvido.",
+    ctas: [
+      { rotulo: "Responder às perguntas", acao: "quiz" },
+      { rotulo: "Marcar uma conversa inicial", acao: "whatsapp" },
+    ],
+  },
+  {
+    pergunta: "O que são as perguntas iniciais?",
+    resposta:
+      "São perguntas para você olhar os problemas da empresa a partir do seu papel de liderança. Se tiver dúvidas ou quiser uma proposta, é só chamar a gente pelo whatsapp.",
+    ctas: [{ rotulo: "Responder às perguntas", acao: "quiz" }],
+  },
+  {
+    pergunta: "Quanto custa?",
+    resposta: "O valor depende do formato e é apresentado em uma proposta, depois da conversa inicial.",
+  },
+  {
+    pergunta: "É presencial ou online?",
+    resposta: "As palestras e os encontros podem ser presenciais e online. Já a Liderança Aplicada é só presencial.",
+  },
+  { pergunta: "Emitem nota fiscal?", resposta: "Sim, emitimos." },
+  {
+    pergunta: "O conteúdo é pronto ou feito para a minha empresa?",
+    resposta:
+      "Feito para a sua empresa. Os temas e os exemplos são definidos a partir da realidade que você apresenta na conversa inicial.",
+  },
+];
+
+/* =====================================================================
+ * PÁGINA SISTEMA ORI — textos da Carol (dez/2026).
+ * ===================================================================== */
+export const SISTEMA_ORI = {
+  abertura: {
+    kicker: "Método autoral",
+    titulo: "Sistema ORI",
+    frase: "Um jeito de atravessar o abismo entre o que se diz e o que o outro entende.",
+    texto: "O mesmo método conduz processos individuais e treinamentos dentro de empresas.",
+    fecho: "O contexto muda. A travessia, não.",
+  },
+  metodo: {
+    titulo: "Um método, três movimentos.",
+    eixos: [
+      {
+        letra: "O",
+        nome: "Observa",
+        pergunta: "O que existe nesse abismo?",
+        texto:
+          "Identificamos o que se perde entre o que você diz e o que o outro entende: os padrões que se repetem, o que você acredita estar comunicando e o que ainda não consegue enxergar do outro.",
+        pratica:
+          "Você achou que estava sendo claro, e o outro entendeu diferente. Aqui se descobre por que a mensagem não chegou da maneira esperada.",
+        antes: "Antes, a mensagem se perdia sem você entender.",
+        agora: "Agora, você descobre onde e por quê.",
+      },
+      {
+        letra: "R",
+        nome: "Reorganiza",
+        pergunta: "O que muda na forma como você se entende, fala e escuta?",
+        texto:
+          "A partir do que foi identificado, reorganizamos com você a forma como interpreta, reage e se posiciona diante do outro para que a comunicação entre vocês aconteça de fato.",
+        pratica:
+          "Agora que descobriu por que a mensagem não chegou, você passa a ter mais consciência do que precisa ser dito e de como dizer, para que ela seja recebida por inteiro.",
+        antes: "Antes, a mensagem saía de um jeito e chegava de outro.",
+        agora: "Agora, você aprende a fazê-la chegar inteira.",
+      },
+      {
+        letra: "I",
+        nome: "Integra",
+        pergunta: "E como sustentar essa mudança no dia a dia?",
+        texto:
+          "A partir do que foi reorganizado, acompanhamos e adaptamos essas mudanças ao seu ritmo, até que se integrem à sua rotina e se sustentem na prática.",
+        pratica:
+          "Com mais consciência do que dizer e de como dizer, você aplica essas mudanças na sua rotina, e o que não funcionar vai sendo ajustado.",
+        antes: "Antes, a mudança era só uma tentativa.",
+        agora: "Agora, passa a fazer parte da sua rotina.",
+      },
+    ],
+  },
+  depoimento: {
+    texto:
+      "À medida que a Carol nos ouve, ela consegue organizar nossos pensamentos de uma forma tão clara que a raiz do problema rapidamente se torna evidente. A partir daí, conduz todo o processo com leveza e naturalidade, ajudando a ressignificar e resolver questões de maneira profunda.",
+    autor: "Bruna C.",
+    inicial: "B",
+  },
+  ganhos: {
+    titulo: "O que muda na travessia",
+    pf: {
+      rotulo: "Para você",
+      intro: "Você passa a:",
+      itens: [
+        "Entender o que está por trás do que sente e do jeito como reage.",
+        "Dizer o que sente com mais segurança, sem depender da aprovação do outro.",
+        "Expressar o que precisa sem precisar atacar o outro.",
+        "Reconhecer os próprios limites e comunicá-los melhor.",
+        "Entender o ponto de vista do outro sem precisar abrir mão do seu.",
+      ],
+    },
+    pj: {
+      rotulo: "Para sua empresa",
+      intro: "Quem lidera passa a:",
+      itens: [
+        "Perceber o que parece óbvio e ainda não foi dito.",
+        "Delegar deixando claro o que espera.",
+        "Sair da reunião com cada um sabendo a sua parte.",
+        "Abrir espaço para a equipe trazer os problemas a tempo.",
+        "Ajustar a forma do feedback sem perder o que precisa ser dito.",
+      ],
+    },
+  },
+  diferencial: {
+    titulo: "Aqui, você não é mais um.",
+    texto: "Primeiro, observamos a sua realidade. Só depois, propomos o que mudar.",
+    fecho: "O método serve à sua travessia.",
+  },
+  fechamento: {
+    titulo: "Escolha por onde começar.",
+    pf: { rotulo: "Para você", quiz: "Responder às perguntas", whatsapp: "Marcar minha primeira sessão" },
+    pj: { rotulo: "Para sua empresa", quiz: "Responder às perguntas", whatsapp: "Marcar uma conversa inicial" },
+  },
+} as const;

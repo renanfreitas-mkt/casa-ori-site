@@ -22,13 +22,8 @@ import {
   CAROL,
   DEPOIMENTOS,
   DEPOIMENTOS_VUALA,
-  DIFERENCIAIS,
   HOME,
   PAGINAS,
-  EIXOS,
-  GANHOS,
-  NA_VIDA,
-  NAS_EMPRESAS,
   NOME,
   PILARES,
   PREMISSAS,
@@ -36,6 +31,10 @@ import {
   QUIZ_CPF_URL,
   V2_COPY,
   WHATSAPP_URL,
+  FAQ_PF,
+  FAQ_PJ,
+  SISTEMA_ORI,
+  type PerguntaFaq,
   type ServicoNovo,
 } from "../content";
 import carolLaptop from "@/assets/carol-laptop.jpeg.asset.json";
@@ -207,6 +206,55 @@ function CartaoVidro({ children, className = "" }: { children: ReactNode; classN
 
 const rotulo = "text-[12px] font-medium uppercase tracking-[0.16em]";
 
+/** Perguntas frequentes (sanfona): título à esquerda, perguntas à direita no computador. */
+function PerguntasFrequentes({ itens, onQuiz, quizHref }: { itens: readonly PerguntaFaq[]; onQuiz?: () => void; quizHref?: string }) {
+  const { botao } = useCantos();
+  return (
+    <Secao>
+      <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <Reveal>
+          <Titulo className="lg:sticky lg:top-32">Perguntas frequentes</Titulo>
+        </Reveal>
+        <div className="border-b border-[#263120]/12">
+          {itens.map((q, i) => (
+            <Reveal key={q.pergunta} delay={i * 40}>
+              <details className="group border-t border-[#263120]/12" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+                  <span className={`${fonte} text-[19px] font-normal leading-snug tracking-[-0.015em] text-[#263120] md:text-[21px]`}>{q.pergunta}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`grid h-9 w-9 shrink-0 place-items-center ${botao} border border-[#263120]/25 text-[18px] leading-none text-[#26533C]`}
+                  >
+                    <span className="transition-transform duration-300 group-open:rotate-45">+</span>
+                  </span>
+                </summary>
+                <div className="pb-7 pr-2 md:pr-14">
+                  <p className="text-[15.5px] font-light leading-relaxed text-[#263120]/75 md:text-[16px]">{q.resposta}</p>
+                  {q.ctas && (
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      {q.ctas.map((c, k) =>
+                        c.acao === "quiz" ? (
+                          <Pilula key={c.rotulo} href={onQuiz ? undefined : quizHref} onClick={onQuiz} tom={k === 0 ? "escuro" : "contorno"}>
+                            {c.rotulo}
+                          </Pilula>
+                        ) : (
+                          <Pilula key={c.rotulo} href={WHATSAPP_URL} tom={k === 0 ? "escuro" : "contorno"}>
+                            {c.rotulo}
+                          </Pilula>
+                        ),
+                      )}
+                    </div>
+                  )}
+                </div>
+              </details>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </Secao>
+  );
+}
+
 /* ============================= PARA VOCÊ ============================= */
 
 export function ParaVoceAbismo() {
@@ -230,6 +278,7 @@ export function ParaVoceAbismo() {
       />
       <ListaServicos kicker="Serviços" titulo="Processos no seu ritmo" itens={PAGINAS.pf.servicos} cta={PAGINAS.pf.servicosCta} />
       <DepoimentoAbismo depoimento={PAGINAS.pf.depoimento} />
+      <PerguntasFrequentes itens={FAQ_PF} onQuiz={() => setQuizAberto(true)} />
       <QuizModal open={quizAberto} onClose={() => setQuizAberto(false)} />
     </>
   );
@@ -252,59 +301,113 @@ export function ParaEmpresasAbismo() {
       <VualaAbismo depoimento={DEPOIMENTOS_VUALA[1]} image={fotoEmpresa1.url} alt="Carol Milhomens em palestra sobre o ciclo da comunicação" />
       <ListaServicos kicker="Serviços" titulo="Formatos de trabalho" itens={PAGINAS.pj.servicos} cta={PAGINAS.pj.servicosCta} />
       <VualaAbismo depoimento={DEPOIMENTOS_VUALA[0]} image={fotoEmpresa2.url} alt="Carol Milhomens falando ao microfone durante um encontro" fotoDireita />
+      <PerguntasFrequentes itens={FAQ_PJ} quizHref={QUIZ_CNPJ_URL} />
     </>
   );
 }
 
 /* ============================= SISTEMA ORI ============================= */
 
-function ListaOri({ titulo, itens }: { titulo: string; itens: readonly string[] }) {
+// seda do topo: um verde-sálvia entre o Para você (claro) e o Para empresas (escuro)
+const SEDA_ORI = ["#0F2419", "#26533C", "#6E8F6A", "#D5E2C8"];
+
+/** "Na prática": no computador, caixa ao lado do texto; no celular, caixinha que abre ao tocar. */
+function NaPratica({ texto }: { texto: string }) {
+  const { cartao } = useCantos();
   return (
-    <div className="h-full rounded-[28px] border border-[#26533C]/12 bg-white p-8 md:p-10">
-      <h3 className={`${fonte} text-[24px] font-normal tracking-[-0.02em] text-[#263120]`}>{titulo}</h3>
-      <ul className="mt-6 space-y-3">
-        {itens.map((t) => (
-          <li key={t} className="flex gap-3 text-[15px] font-light leading-relaxed text-[#263120]/75">
-            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#26533C]/60" />
-            <span>{t}</span>
+    <>
+      <aside className={`hidden h-fit ${cartao} border border-[#26533C]/18 bg-white/70 p-6 lg:block`}>
+        <span className={`${serifa} text-[22px] text-[#26533C]`}>Na prática</span>
+        <p className="mt-3 text-[14.5px] font-light leading-relaxed text-[#263120]/78">{texto}</p>
+      </aside>
+      <details className={`group ${cartao} border border-[#26533C]/18 bg-white/70 lg:hidden`}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+          <span className={`${serifa} text-[21px] text-[#26533C]`}>Na prática</span>
+          <span aria-hidden="true" className="text-[20px] leading-none text-[#26533C] transition-transform duration-300 group-open:rotate-45">
+            +
+          </span>
+        </summary>
+        <p className="px-5 pb-5 text-[14.5px] font-light leading-relaxed text-[#263120]/78">{texto}</p>
+      </details>
+    </>
+  );
+}
+
+function ListaGanhos({ g, escuro = false }: { g: { rotulo: string; intro: string; itens: readonly string[] }; escuro?: boolean }) {
+  const { cartao } = useCantos();
+  return (
+    <div className={`h-full ${cartao} p-8 md:p-10 ${escuro ? "bg-[#717d5f] text-white" : "border border-[#26533C]/12 bg-white text-[#263120]"}`}>
+      <span className={`${rotulo} ${escuro ? "text-white/75" : "text-[#26533C]/70"}`}>{g.rotulo}</span>
+      <p className={`${serifa} mt-5 text-[24px] ${escuro ? "text-white" : "text-[#26533C]"}`}>{g.intro}</p>
+      <ol className="mt-4">
+        {g.itens.map((t, i) => (
+          <li key={t} className={`flex items-baseline gap-4 border-b py-4 last:border-b-0 ${escuro ? "border-white/20" : "border-[#263120]/10"}`}>
+            <span className={`${serifa} w-6 shrink-0 text-[20px] ${escuro ? "text-white/70" : "text-[#26533C]/70"}`}>{i + 1}</span>
+            <span className={`text-[15.5px] font-light leading-relaxed ${escuro ? "text-white/92" : "text-[#263120]/80"}`}>{t}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   );
 }
 
 export function OriAbismo() {
+  const [quizAberto, setQuizAberto] = useState(false);
+  const o = SISTEMA_ORI;
   return (
     <>
-      <HeroPagina focus={[0.74, 0.5]} espelhar>
+      {/* 1ª dobra: título e frase à esquerda; "o mesmo método…" ao lado, como nas páginas Para você / Para empresas */}
+      <HeroPagina
+        fundo={
+          <>
+            <ShaderBackground paleta={SEDA_ORI} className="absolute inset-0 -z-20" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[rgba(10,24,16,.42)]" />
+            <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(180deg,rgba(10,24,16,.45)_0%,rgba(10,24,16,0)_100%)]" />
+          </>
+        }
+        lado={
+          <Reveal delay={180}>
+            <div className="rounded-[28px] border border-white/10 bg-[rgba(10,24,16,.38)] p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,.6)] backdrop-blur-md md:p-8">
+              <p className={`text-[#F0F1EB]/90 ${lead}`}>{o.abertura.texto}</p>
+              <p className={`${serifa} mt-4 text-[22px] leading-snug text-[#C9DCC4] md:text-[24px]`}>{o.abertura.fecho}</p>
+            </div>
+          </Reveal>
+        }
+      >
         <Reveal>
-          <Kicker claro>Sistema ORI</Kicker>
+          <Kicker claro>{o.abertura.kicker}</Kicker>
         </Reveal>
         <Reveal delay={60}>
-          <TituloPagina className="mt-7">Sistema ORI</TituloPagina>
+          <TituloPagina className="mt-7">{o.abertura.titulo}</TituloPagina>
         </Reveal>
-        <Reveal delay={160}>
-          <p className={`mt-7 max-w-[36rem] text-[#F0F1EB]/80 ${lead}`}>
-            A mesma estrutura conduz processos individuais e trabalhos dentro de empresas — o que muda é o contexto, não o método.
-          </p>
+        <Reveal delay={140}>
+          <p className={`${serifa} mt-6 max-w-[26ch] text-[clamp(1.5rem,2.6vw,2.2rem)] leading-[1.2] text-[#F0F1EB]/92`}>{o.abertura.frase}</p>
         </Reveal>
       </HeroPagina>
 
+      {/* 2ª dobra: os três movimentos, com o "Na prática" fora do corpo do texto */}
       <SecaoClara>
-        <div className="space-y-6">
-          {EIXOS.map((e, i) => (
+        <Reveal>
+          <Titulo>{o.metodo.titulo}</Titulo>
+        </Reveal>
+        <div className="mt-12 space-y-6 md:mt-16">
+          {o.metodo.eixos.map((e, i) => (
             <Reveal key={e.letra} delay={i * 80}>
-              <article className="grid gap-6 rounded-[28px] border border-[#26533C]/15 bg-[#E6EEE2] p-8 md:grid-cols-[minmax(0,220px)_1fr] md:gap-12 md:p-12">
+              <article className="grid gap-6 rounded-[28px] border border-[#26533C]/15 bg-[#E6EEE2] p-7 md:grid-cols-[minmax(0,160px)_1fr] md:gap-10 md:p-10 lg:grid-cols-[minmax(0,160px)_1fr_minmax(0,280px)]">
                 <div>
                   <span className={`${serifa} block text-[72px] leading-none text-[#26533C] md:text-[88px]`}>{e.letra}</span>
                   <span className={`${rotulo} mt-3 block text-[#26533C]`}>{e.nome}</span>
                 </div>
                 <div>
-                  <h3 className={`${fonte} max-w-[32ch] text-[24px] font-normal leading-snug tracking-[-0.02em] text-[#263120] md:text-[28px]`}>{e.titulo}</h3>
-                  <p className="mt-4 text-[16px] font-light text-[#263120]/75">{e.tensao}</p>
-                  <p className="mt-5 text-[15px] font-light leading-relaxed text-[#263120]/72 md:text-[16px]">{e.texto}</p>
-                  <p className={`${serifa} mt-7 border-l-2 border-[#26533C]/40 pl-5 text-[19px] leading-relaxed text-[#26533C] md:text-[22px]`}>{e.citacao}</p>
+                  <h3 className={`${fonte} max-w-[32ch] text-[23px] font-normal leading-snug tracking-[-0.02em] text-[#263120] md:text-[27px]`}>{e.pergunta}</h3>
+                  <p className="mt-5 text-[15.5px] font-light leading-relaxed text-[#263120]/75 md:text-[16.5px]">{e.texto}</p>
+                  <div className="mt-7 border-l-2 border-[#26533C]/40 pl-5">
+                    <p className="text-[15px] font-light leading-relaxed text-[#263120]/55 md:text-[16px]">{e.antes}</p>
+                    <p className={`${serifa} mt-1 text-[20px] leading-snug text-[#26533C] md:text-[23px]`}>{e.agora}</p>
+                  </div>
+                </div>
+                <div className="md:col-span-2 lg:col-span-1">
+                  <NaPratica texto={e.pratica} />
                 </div>
               </article>
             </Reveal>
@@ -312,72 +415,71 @@ export function OriAbismo() {
         </div>
       </SecaoClara>
 
-      <section className="bg-[#26533C] px-5 py-20 text-[#F0F1EB] sm:px-10 md:py-28 lg:px-14">
-        <div className="mx-auto max-w-[1300px]">
-          <Reveal>
-            <Titulo claro>O diferencial do Sistema ORI</Titulo>
+      {/* 3ª dobra: depoimento */}
+      <DepoimentoAbismo depoimento={o.depoimento} />
+
+      {/* 4ª dobra: ganhos separados para você e para a empresa */}
+      <SecaoClara fundo="nevoa">
+        <Reveal>
+          <Titulo>{o.ganhos.titulo}</Titulo>
+        </Reveal>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <Reveal className="h-full">
+            <ListaGanhos g={o.ganhos.pf} />
           </Reveal>
-          <ul className="mt-12 grid gap-5 md:grid-cols-2">
-            {DIFERENCIAIS.map((d, i) => (
-              <Reveal key={d} delay={i * 70} as="li">
-                <div className="h-full rounded-[24px] border border-[#F0F1EB]/20 bg-[#F0F1EB]/[0.06] px-7 py-6 text-[16px] font-light leading-relaxed text-[#F0F1EB]/88">{d}</div>
-              </Reveal>
-            ))}
-          </ul>
+          <Reveal delay={100} className="h-full">
+            <ListaGanhos g={o.ganhos.pj} escuro />
+          </Reveal>
+        </div>
+      </SecaoClara>
+
+      {/* 5ª dobra: diferencial em destaque — bege, para quebrar a sequência de verdes */}
+      <section className="bg-[#F3EBD0] px-5 py-24 text-[#263120] sm:px-10 md:py-36 lg:px-14">
+        <div className="mx-auto max-w-[1000px] text-center">
+          <Reveal>
+            <span aria-hidden="true" className="mx-auto block h-px w-16 bg-[#C1B48A]" />
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className={`${fonte} mt-10 text-[clamp(2.3rem,6vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]`}>{o.diferencial.titulo}</h2>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className={`mx-auto mt-8 max-w-[34rem] text-[#263120]/75 ${lead}`}>{o.diferencial.texto}</p>
+          </Reveal>
+          <Reveal delay={220}>
+            <p className={`${serifa} mt-6 text-[clamp(1.6rem,3vw,2.4rem)] leading-snug text-[#26533C]`}>{o.diferencial.fecho}</p>
+          </Reveal>
         </div>
       </section>
 
-      <SecaoClara fundo="nevoa">
-        <Reveal>
-          <Titulo>Onde o Sistema ORI se aplica</Titulo>
-        </Reveal>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Reveal className="h-full">
-            <ListaOri titulo="Na vida pessoal" itens={NA_VIDA} />
-          </Reveal>
-          <Reveal delay={100} className="h-full">
-            <ListaOri titulo="Nas empresas" itens={NAS_EMPRESAS} />
-          </Reveal>
-        </div>
-      </SecaoClara>
-
-      <SecaoClara>
-        <div className="grid items-start gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+      {/* 6ª dobra: fechamento com os dois caminhos */}
+      <PainelAbismo imagem="/img/abismo-sem-homem.webp">
+        <div className="text-center">
           <Reveal>
-            <Titulo>O que você ganha no caminho</Titulo>
+            <h2 className={`${fonte} text-[clamp(2.2rem,5.4vw,4.2rem)] font-light leading-[1.04] tracking-[-0.04em]`}>{o.fechamento.titulo}</h2>
           </Reveal>
-          <ol>
-            {GANHOS.map((g, i) => (
-              <Reveal key={g} delay={i * 60} as="li">
-                <div className="flex items-baseline gap-5 border-b border-[#263120]/12 py-5">
-                  <span className={`${serifa} w-10 shrink-0 text-[28px] text-[#26533C]`}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-[16px] font-light leading-relaxed text-[#263120]/80">{g}</span>
+          <div className="mx-auto mt-12 grid max-w-[920px] gap-4 text-left md:grid-cols-2 md:gap-5">
+            {[
+              { ...o.fechamento.pf, quizHref: undefined, onQuiz: () => setQuizAberto(true) },
+              { ...o.fechamento.pj, quizHref: QUIZ_CNPJ_URL, onQuiz: undefined },
+            ].map((c, i) => (
+              <Reveal key={c.rotulo} delay={120 + i * 100} className="h-full">
+                <div className="flex h-full flex-col rounded-[24px] border border-white/60 bg-white/80 p-6 text-[#1B2A1E] shadow-[0_20px_50px_-30px_rgba(27,42,30,.6)] backdrop-blur-md md:p-7">
+                  <span className={`${rotulo} text-[#26533C]/70`}>{c.rotulo}</span>
+                  <div className="mt-5 flex flex-col items-start gap-3">
+                    <Pilula href={c.quizHref} onClick={c.onQuiz}>
+                      {c.quiz}
+                    </Pilula>
+                    <Pilula href={WHATSAPP_URL} tom="contorno">
+                      {c.whatsapp}
+                    </Pilula>
+                  </div>
                 </div>
               </Reveal>
             ))}
-          </ol>
-        </div>
-      </SecaoClara>
-
-      <DepoimentoAbismo depoimento={DEPOIMENTOS[3]} />
-
-      <PainelAbismo>
-        <div className="text-center">
-          <Reveal>
-            <h2 className={`${fonte} text-[clamp(2.2rem,5.4vw,4.2rem)] font-light leading-[1.04] tracking-[-0.04em]`}>A estrutura está aqui</h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className={`mx-auto mt-6 max-w-[34rem] text-[#F0F1EB]/85 ${lead}`}>O Sistema ORI organiza o caminho — e quem caminha é você.</p>
-          </Reveal>
-          <Reveal delay={200}>
-            <div className="mt-9 flex justify-center">
-              <Pilula href={QUIZ_CPF_URL} tom="claro">
-                {V2_COPY.ori.cta}
-              </Pilula>
-            </div>
-          </Reveal>
+          </div>
         </div>
       </PainelAbismo>
+      <QuizModal open={quizAberto} onClose={() => setQuizAberto(false)} />
     </>
   );
 }

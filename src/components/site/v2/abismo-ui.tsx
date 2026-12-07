@@ -631,10 +631,19 @@ export function VualaAbismo({
 }
 
 /** Painel de fechamento sobre a foto do abismo (páginas que não usam "O próximo passo"). */
-export function PainelAbismo({ children, focus = [0.6, 0.35] }: { children: ReactNode; focus?: [number, number] }) {
+export function PainelAbismo({
+  children,
+  focus = [0.6, 0.35],
+  imagem = "/img/abismo.webp",
+}: {
+  children: ReactNode;
+  focus?: [number, number];
+  /** foto de fundo (o Sistema ORI usa a versão sem a pessoa) */
+  imagem?: string;
+}) {
   return (
     <section className="relative isolate overflow-hidden px-5 py-24 text-[#F0F1EB] sm:px-10 md:py-32 lg:px-14">
-      <AbismoVento src="/img/abismo.webp" focus={focus} className="absolute inset-0 -z-20" />
+      <AbismoVento src={imagem} focus={focus} className="absolute inset-0 -z-20" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[#1B2A1E]/45" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(27,42,30,.35)_0%,rgba(27,42,30,0)_35%,rgba(27,42,30,0)_65%,#1B2A1E_100%)]" />
       <div className="mx-auto max-w-[1300px]">{children}</div>
