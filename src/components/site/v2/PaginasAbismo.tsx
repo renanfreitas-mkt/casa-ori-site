@@ -52,6 +52,19 @@ import logoAsset from "@/assets/casa-ori-logo.jpg.asset.json";
 // Animação de seda no topo: Para você num verde mais claro, Para empresas num verde mais escuro.
 const SEDA_PF = ["#163A29", "#3E7A58", "#8CC48E", "#E6F2D2"];
 const SEDA_PJ = ["#040E0A", "#0F2E21", "#26533C", "#5E8A68"];
+// Sistema ORI, Sobre e Contato: um verde-sálvia entre os dois
+const SEDA_ORI = ["#0F2419", "#26533C", "#6E8F6A", "#D5E2C8"];
+
+/** Fundo de seda com véu escuro (topos sem a foto do abismo com a pessoa). */
+function FundoSeda({ paleta }: { paleta: string[] }) {
+  return (
+    <>
+      <ShaderBackground paleta={paleta} className="absolute inset-0 -z-20" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[rgba(10,24,16,.42)]" />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(180deg,rgba(10,24,16,.45)_0%,rgba(10,24,16,0)_100%)]" />
+    </>
+  );
+}
 
 const lead = "text-[16px] font-light leading-relaxed md:text-[18px]";
 
@@ -308,8 +321,6 @@ export function ParaEmpresasAbismo() {
 
 /* ============================= SISTEMA ORI ============================= */
 
-// seda do topo: um verde-sálvia entre o Para você (claro) e o Para empresas (escuro)
-const SEDA_ORI = ["#0F2419", "#26533C", "#6E8F6A", "#D5E2C8"];
 
 /** "Na prática": no computador, caixa ao lado do texto; no celular, caixinha que abre ao tocar. */
 function NaPratica({ texto }: { texto: string }) {
@@ -358,13 +369,7 @@ export function OriAbismo() {
     <>
       {/* 1ª dobra: título e frase à esquerda; "o mesmo método…" ao lado, como nas páginas Para você / Para empresas */}
       <HeroPagina
-        fundo={
-          <>
-            <ShaderBackground paleta={SEDA_ORI} className="absolute inset-0 -z-20" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-[rgba(10,24,16,.42)]" />
-            <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(180deg,rgba(10,24,16,.45)_0%,rgba(10,24,16,0)_100%)]" />
-          </>
-        }
+        fundo={<FundoSeda paleta={SEDA_ORI} />}
         lado={
           <Reveal delay={180}>
             <div className="rounded-[28px] border border-white/10 bg-[rgba(10,24,16,.38)] p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,.6)] backdrop-blur-md md:p-8">
@@ -490,8 +495,7 @@ export function SobreAbismo() {
   return (
     <>
       <HeroPagina
-        focus={[0.74, 0.5]}
-        espelhar
+        fundo={<FundoSeda paleta={SEDA_ORI} />}
         extra={
           <div className="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1.2fr] md:items-center md:gap-5">
             {[NOME[0], NOME[1]].map((n, i) => (
@@ -554,9 +558,14 @@ export function SobreAbismo() {
             <Reveal delay={140}>
               <p className={`${serifa} mt-6 max-w-[34rem] text-[21px] leading-relaxed text-[#C9DCC4] md:text-[24px]`}>{V2_COPY.sobre.especialidade}</p>
             </Reveal>
-            {V2_COPY.sobre.bio.map((p, i) => (
+            {/* é a fala da Carol, em primeira pessoa: o relato inteiro entre aspas */}
+            {V2_COPY.sobre.bio.map((p, i, todos) => (
               <Reveal key={p} delay={200 + i * 60}>
-                <p className="mt-5 max-w-[36rem] text-[15.5px] font-light leading-relaxed text-[#F0F1EB]/78 md:text-[16.5px]">{p}</p>
+                <p className="mt-5 max-w-[36rem] text-[15.5px] font-light leading-relaxed text-[#F0F1EB]/78 md:text-[16.5px]">
+                  {i === 0 && <span aria-hidden="true" className={`${serifa} mr-1 text-[1.5em] leading-none text-[#C9DCC4]`}>“</span>}
+                  {p}
+                  {i === todos.length - 1 && <span aria-hidden="true" className={`${serifa} ml-1 text-[1.5em] leading-none text-[#C9DCC4]`}>”</span>}
+                </p>
               </Reveal>
             ))}
           </div>
@@ -570,10 +579,7 @@ export function SobreAbismo() {
 
       <SecaoClara fundo="nevoa">
         <Reveal>
-          <Kicker>Antes de começar</Kicker>
-        </Reveal>
-        <Reveal delay={80}>
-          <Titulo className="mt-6">Antes de começar</Titulo>
+          <Titulo>Antes de começar</Titulo>
         </Reveal>
         <div className="mt-12 grid gap-x-10 gap-y-2 md:grid-cols-2">
           {PREMISSAS.map((p, i) => (
@@ -591,7 +597,7 @@ export function SobreAbismo() {
 
       <PodcastInstagram />
 
-      <PainelAbismo>
+      <PainelAbismo imagem="/img/abismo-sem-homem.webp">
         <div className="text-center">
           <Reveal>
             <Kicker claro>O desconforto da mudança</Kicker>
@@ -624,8 +630,7 @@ export function ContatoAbismo() {
   return (
     <>
       <HeroPagina
-        focus={[0.74, 0.5]}
-        espelhar
+        fundo={<FundoSeda paleta={SEDA_ORI} />}
         extra={
           <div className="grid gap-4 md:grid-cols-2 md:gap-5">
             <Reveal delay={160} className="h-full">
